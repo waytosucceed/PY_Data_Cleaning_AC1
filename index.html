@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AC1</title>
+    <link rel="icon" type="image/x-icon" href="Logo_last.png" />
+    <!-- Bootstrap CSS -->
+    <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+    <style>
+        .container {
+            max-width: 1500px;
+            /* margin: 1rem 2rem; */
+            padding: 1rem 2rem;
+            background: #fff;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            width: 90%;
+        }
+
+        h2 {
+            font-family: Comic Sans MS;
+        }
+
+        table {
+            width: 60%;
+            border-collapse: collapse;
+            margin: 20px auto;
+            font-family: Arial, sans-serif;
+        }
+
+        th,
+        td {
+            border: 1px solid #999;
+            padding: 10px;
+            text-align: left;
+        }
+
+        th {
+            background-color: #f2f2f2;
+        }
+    </style>
+</head>
+
+
+<body>
+    <header class="header">
+        <img src="./logo/Logo.png" alt="Logo" class="logo" />
+        <img src="./logo/header.png" alt="Header" class="header-image" />
+    </header>
+
+    <h1 class="text-center mt-2">Data Cleaning</h1>
+    <div class="container mt3" style="line-height: 2.5rem;">
+        
+  
+
+       <h2 style="color: rgb(221, 56, 38); text-align: center;"><u>Why Does Data Need Cleaning?</u></h2>
+       <p>
+        When we collect data from the real world – surveys, forms, websites, sensors – it's rarely perfect. People make typing mistakes, leave fields blank, or enter information in different ways.
+<br>Here are some common problems:
+
+    </p>
+    <ul>
+        <li><b style="color: blueviolet;">Missing Information:</b> Someone forgot to fill in their age</li>
+<li><b style="color: blueviolet;">Inconsistent Text:</b> "New York", "new york", "NEW YORK" – all the same place, but computers see them as different</li>
+<li><b style="color: blueviolet;">Duplicate Entries:</b> The same person submitted the form twice</li>
+<li><b style="color: blueviolet;">Confusing Column Names:</b> A column called "col1" instead of "Student_Name"</li>
+    </ul>
+    <p>
+        <i style="color: rgb(28, 98, 218);"><b>If we don't fix these issues, our analysis will be wrong! Imagine counting how many students like "Pizza" but missing those who wrote "pizza" – your count will be incomplete.</b></i>
+    </p>
+    <p>
+        Data cleaning is the process of finding and fixing these problems. Let's learn how to do this step by step!
+    </p>
+    <h2 style="color: rgb(221, 56, 38); text-align: center;"><u>Setting Up Our Dataset</u></h2>
+       <p>
+        First, we need to upload a CSV file. This file has several problems that we'll fix together.
+        <br><b style="color: rgb(28, 144, 126); font-size: 1.5rem;">Step 1: Upload the CSV File</b>
+       </p>
+       <ul>
+        <li>Download the school_survey.csv file.</li>
+<li>In Google Colab, click on the folder icon on the left sidebar.
+    <br><img width="70%" src="./images/Image_1.png" alt="">
+</li>
+
+<br><li>Click on the upload icon to upload the file.
+    <br><img width="40%" src="./images/Image_2.png" alt="">
+</li>
+
+
+<br><li>Select the school_survey.csv file from your computer. Wait for the upload to complete.
+    <br><img width="60%" src="./images/Image_3.png" alt="">
+</li>
+
+       </ul>
+       <br><h2 style="color: rgb(221, 56, 38); text-align: center;"><u>Loading and Viewing Our Messy Data</u></h2>
+       <p>
+            Now that we've uploaded the file, let's load it into Python so we can work with it.
+<br><b style="color: rgb(28, 144, 126); font-size: 1.5rem;">Importing the Pandas Library</b>
+<br>To work with data in Python, we need the pandas library. Let's import it first.
+<br><img width="28%" src="./images/Image_4.png" alt="">
+<br>Here, we're importing the <b>pandas</b> library and giving it the nickname <b>pd</b> so we can use it easily in our code.
+<br><br><b style="color: rgb(28, 144, 126); font-size: 1.5rem;">Reading the CSV File</b>
+<br>Now, let's read our CSV file and store it in a DataFrame variable named <b>df</b>.
+<br><img width="41%" src="./images/Image_5.png" alt="">
+
+<br><b style="color: blueviolet;">The read_csv()</b> function reads the CSV file and converts it into a DataFrame that we can work with.
+<br>Let's print the DataFrame to see what our data looks like!
+<br><img width="40%" src="./images/Image_6.png" alt="">
+<br>
+<br><b style="color: rgb(28, 144, 126); font-size: 1.5rem;">Understanding NaN</b>
+<br>When you look at the output above, you'll notice the word NaN appearing in several places. What does this mean?
+<br><b style="color: blueviolet;">NaN</b> stands for "Not a Number". In pandas, <b style="color: blueviolet;">NaN</b> is used to represent missing or empty values in the data. For example:
+       </p>
+       <ul>
+        <li>Row 3: Amit's age shows NaN - this means his age is missing</li>
+<li>Row 4: Neha's city shows NaN - this means her city information is missing</li>
+<li>Row 6: Kunal has two NaN values - his age and favorite subject are both missing</li>
+<li>Row 7: The nm column shows NaN - this means someone didn't enter their name at all</li>
+
+       </ul>
+       <p>
+        Whenever you see NaN in your DataFrame, it means that particular piece of information was not provided or is missing from the dataset. This is very common in real-world data!
+
+       </p>
+       <p>
+        <b style="color: rgb(28, 144, 126); font-size: 1.5rem;">Identifying Problems in Our Data</b>
+<br>In the printed dataframe, can you spot the problems? Let's identify them:
+<br><img width="40%" src="./images/Image_7.png" alt="">
+       </p>
+       <ul>
+        <li><b style="color: blueviolet;">Column names are unclear:</b> "nm" instead of "Name", "fav_subject" instead of "Favorite_Subject"</li>
+<li><b style="color: blueviolet;">Missing values:</b> Some students didn't fill in age, city, or favorite subject</li>
+<li><b style="color: blueviolet;">Inconsistent capitalization:</b> "PRIYA" vs "Raj", "MATH" vs "Math"</li>
+<li><b style="color: blueviolet;">Extra spaces:</b> Notice "  Math   " in row 2</li>
+<li><b style="color: blueviolet;">Duplicate entries:</b> Rows 1 and 5 look identical (PRIYA)</li>
+<li><b style="color: blueviolet;">Completely empty name:</b> Row 7 has no name at all</li>
+       </ul>
+       <p>
+        These are exactly the kinds of problems we find in real-world data! Let's learn how to fix them one by one.
+       </p>
+       <br><h2 style="color: rgb(221, 56, 38); text-align: center;"><u>Why Does Data Need Cleaning?</u></h2>
+       <p>
+        When we collect data from the real world – surveys, forms, websites, sensors – it's rarely perfect. People make typos, leave fields blank, or enter information in different ways.
+<br>Here are common problems and why they matter:
+
+       </p>
+       <ul>
+        <li><b style="color: blueviolet;">Missing Information:</b> If someone forgot to fill in their age, we can't calculate the average age correctly</li>
+<li><b style="color: blueviolet;">Inconsistent Text:</b> "MATH", "Math", and "math" are the same subject, but computers see them as three different subjects</li>
+<li><b style="color: blueviolet;">Duplicate Entries:</b> The same person submitted the form twice, which will mess up our counts</li>
+<li><b style="color: blueviolet;">Confusing Column Names:</b> A column called "nm" requires us to guess what it means</li>
+<li><b style="color: blueviolet;">Extra Spaces:</b> "  Math  " and "Math" look similar but are treated as different values</li>
+       </ul>
+       <p>
+        <br>Before we start cleaning, let's try to analyze this messy data and see what goes wrong!
+<br>We want to count how many students like each subject. We'll use the <b style="color: blueviolet;">value_counts()</b> method for this.
+<br><b style="color: blueviolet;">value_counts():</b> This method counts how many times each unique value appears in a column and displays them in descending order (most frequent first).
+<br><img width="40%" src="./images/Image_8.png" alt="">
+<br>See the problem? Math appears 4 times (as "MATH", "Math", and "  Math  "), but it's counted as 3 different subjects!
+<br><b style="color: blueviolet;">Data cleaning</b> is the process of identifying and correcting these issues. Let's learn how to clean data step by step!
+       </p>
+       <br><h2 style="color: rgb(221, 56, 38); text-align: center;"><u>Renaming Columns for Clarity</u></h2>
+       <p>
+        Before we start cleaning the data itself, let's make the column names clear and easy to understand.
+<br><b style="color: red;">The Problem:</b>
+<br>Column names like "nm", "fav_subject" are hard to read and understand. Good column names make our code easier to follow.
+<br><img width="40%" src="./images/Image_9.png" alt="">
+       </p>
+       <p>
+        <b>The Solution:</b> To solve this problem, we use the <b style="color: blueviolet;">rename()</b> method.
+<br><b style="color: blueviolet;">rename():</b> This method changes column names to make them more descriptive and easier to understand.
+<br><b style="color: rgb(23, 156, 23);"><i><U>Syntax:</U></i></b>
+<br>dataframe_variable.rename(columns={'old_name1': 'new_name1', 'old_name2': 'new_name2'}, inplace)
+
+       </p>
+       <ul>
+        <li>
+            <b>columns:</b> A dictionary where keys are old column names and values are new column names
+        </li>
+        <li>
+            <b>inplace:</b> (optional) Controls whether to modify the original DataFrame
+            <ul>
+                <li><b>False</b> (default): Creates a new DataFrame with renamed columns, original stays unchanged</li>
+<li><b>True:</b> Updates the original DataFrame directly</li>
+            </ul>
+        </li>
+       </ul>
+       <p>
+        Let's rename our columns.
+
+
+<br>We'll rename:
+
+       </p>
+       <ul>
+        <li>'nm' → 'Name' (more clear and professional)</li>
+<li>'age' → 'Age' (proper capitalization)</li>
+<li>'city' → 'City' (proper capitalization)</li>
+<li>'fav_subject' → 'Favorite_Subject' (fully descriptive)</li>
+
+       </ul>
+       <p>
+        First, let's see what happens when we DON'T use <b>inplace=True:</b>
+        <br><img width="40%" src="./images/Image_10.png" alt="">
+        <br><img width="40%" src="./images/Image_11.png" alt="">
+       </p>
+       <p>
+        Notice the original DataFrame <b>df</b> still has the old column names!
+<br>Now let's use <b>inplace=True</b> to modify the original DataFrame directly:
+<br><img width="40%" src="./images/Image_12.png" alt="">
+       </p>
+
+       <p>
+        Much better! Now, anyone can understand what each column represents.
+       </p>
+       <br><h2 style="color: rgb(221, 56, 38); text-align: center;"><u>Handling Missing Values</u></h2>
+       <p>
+        <b style="color: rgb(28, 144, 126); font-size: 1.5rem;">What are Missing Values?</b>
+<br>Sometimes, data has empty spots – like when someone skips a question in a survey. In pandas, these empty values are shown as NaN (which means "Not a Number").
+<br><b>Look at our data:</b> Amit's age is NaN, Neha's city is NaN, Kunal has no age and no favorite subject, and row 7 has no name!
+<br><img width="40%" src="./images/Image_13.png" alt="">
+
+<br><br><b style="color: rgb(28, 144, 126); font-size: 1.5rem;">Why do missing values matter?</b>
+<br>If we try to calculate the average age but some ages are missing, our calculation might fail or give wrong results. We need to handle these missing values before analysis.
+<br><b style="color: rgb(28, 144, 126); font-size: 1.5rem;">Finding Missing Values</b>
+<br><b style="color: blueviolet;">isnull():</b> This method checks each cell and returns True if the value is missing (NaN).
+<br><b style="color: rgb(23, 156, 23);"><i><U>Syntax:</U></i></b>
+<br><b>dataframe_variable.isnull()</b>
+
+
+
+
+
+<br>Let's check where we have missing values.
+<br>We'll use the <b style="color: blueviolet;">isnull()</b> method to check each cell in the DataFrame. It returns True if a value is missing and False if it's present.
+<br><img width="40%" src="./images/Image_14.png" alt=""><br>
+<br><b style="color: rgb(28, 144, 126); font-size: 1.5rem;">Counting Missing Values</b>
+<br>To get a better summary, we can count how many missing values each column has. To do this, we combine <b style="color: blueviolet;">isnull()</b> with <b style="color: blueviolet;">sum()</b>. The <b style="color: blueviolet;">isnull()</b> method marks missing values as True, and <b style="color: blueviolet;">sum()</b> counts how many <b>True</b> values are in each column.
+<br><img width="40%" src="./images/Image_15.png" alt="">
+
+<br>This tells us:
+
+       </p>
+       <ul>
+        <li>1 student has no name</li>
+<li>2 students have no age</li>
+<li>1 student has no city</li>
+<li>1 student has no favorite subject</li>
+       </ul>
+       <p>
+        <b style="color: rgb(28, 144, 126); font-size: 1.5rem;">Filling Missing Values</b>
+<br>Now that we know where the missing values are, we need to fill them with something meaningful. To fill missing values, we use the <b style="color: blueviolet;">fillna()</b> method.
+<br><b style="color: blueviolet;">fillna():</b> This method replaces all missing values (NaN) with a specified value.
+<br><b style="color: rgb(23, 156, 23);"><i><U>Syntax:</U></i></b>
+<br>dataframe_variable.fillna({column_name: value}, inplace=True)
+
+       </p>
+       <ul>
+        <li><b>column_name:</b> The name of the column where you replace the NaN values.</li>
+<li><b>value:</b> The value you want to use to replace NaN.</li>
+<li><b>inplace:</b> A boolean value, by default False. If True, it updates the original DataFrame directly.</li>
+       </ul>
+       <p>
+        Let's fill the missing values with appropriate placeholders.
+<br>We'll fill:
+
+       </p>
+       <ul>
+        <li>Missing names → 'Unknown Student'</li>
+<li>Missing ages → 0</li>
+<li>Missing cities → 'Unknown'</li>
+<li>Missing favorite subjects → 'Not Specified'</li>
+<br><img width="80%" src="./images/Image_16.png" alt="">
+       </ul>
+       <p>
+        Great! Now we have no missing values. Notice:
+       </p>
+       <ul>
+        <li>Ages that were missing are now 0</li>
+<li>Cities that were missing are now "Unknown"</li>
+<li>The student with no name is now "Unknown Student"</li>
+<li>Kunal's favorite subject is now "Not Specified"</li>
+
+       </ul>
+       
+       <h2 style="color: rgb(221, 56, 38); text-align: center;"><u>Fixing Inconsistent Text Data</u></h2>
+       <p>
+        <b style="color: red;">The Problem:</b>
+<br>Look at our Name column: we have "PRIYA" and "raj" with different capitalizations. In the Favorite_Subject column, we have "MATH", "Math", and "science" - all with different capitalizations. We also have "  Math   " with extra spaces!
+<br><img width="40%" src="./images/Image_17.png" alt="">
+
+<br>Computers treat these as completely different values.
+<br><b>Solution 1:</b> Converting to Lowercase
+<br><b style="color: blueviolet;">str.lower():</b> This method converts all text in a column to lowercase letters.
+<br><b style="color: rgb(23, 156, 23);"><i><U>Syntax:</U></i></b>
+<br>dataframe_variable['column_name'] = dataframe_variable['column_name'].str.lower()
+<br>Let's convert Name and Favorite_Subject to lowercase. We'll use the <b style="color: blueviolet;">str.lower()</b> method to convert all text in these columns to lowercase letters.
+<br><img width="45%" src="./images/Image_18.png" alt="">
+
+<br>Better! But notice row 2 still has extra spaces around "math".
+<br><br><b>Solution 2:</b> Removing Extra Spaces
+<br>To fix the extra spaces problem, we use the str.strip() method.
+<br><b style="color: blueviolet;">str.strip():</b> This method removes leading (at the beginning) and trailing (at the end) spaces.
+<br><b style="color: rgb(23, 156, 23);"><i><U>Syntax:</U></i></b>
+<br>dataframe_variable['column_name'] = dataframe_variable['column_name'].str.strip()
+<br>Let's remove extra spaces. We'll use the <b>str.strip()</b> method to remove any leading or trailing spaces from the text in these columns.
+<br><img width="45%" src="./images/Image_19.png" alt="">
+<br>Perfect! Now all text is consistent - lowercase and no extra spaces.
+<br><br><b style="color: blueviolet;">Pro Tip:</b> You can combine both operations in one line:
+<br>pythondf['Name'] = df['Name'].str.lower().str.strip()
+       </p>
+
+       <br><h2 style="color: rgb(221, 56, 38); text-align: center;"><u>Removing Duplicate Rows</u></h2>
+
+       <p>
+        <b style="color: red;">The Problem:</b>
+<br>Look at rows 0 and 2 and 1 and 5 - they're identical!
+<br><img width="50%" src="./images/Image_20.png" alt="">
+<br>This probably means Priya and Raj submitted the survey twice by mistake. If we don't remove duplicates, our analysis will count Priya and Raj twice.
+<br><br><b style="color: rgb(28, 144, 126); font-size: 1.5rem;">Finding Duplicates</b>
+<br>To find duplicate rows in our data, we use the <b style="color: blueviolet;">duplicated()</b> method.
+<br><b style="color: blueviolet;">duplicated():</b> This method identifies duplicate rows and returns True for rows that are duplicates of earlier rows.
+<br><b style="color: rgb(23, 156, 23);"><i><U>Syntax:</U></i></b>
+<br>dataframe_variable.duplicated()
+<br>Let's find duplicates. We'll use the <b style="color: blueviolet;">duplicated()</b> method to identify which rows are duplicates of earlier rows. It returns True for duplicate rows and False for unique rows.
+
+
+<br><img width="40%" src="./images/Image_21.png" alt="">
+
+
+
+<br>Rows 2 and 5 are marked as True - they are duplicates!
+
+       </p>
+
+       <ul>
+        <li>Row 2 is a duplicate of row 0 (both are Raj, age 12, from Mumbai, likes math)</li>
+<li>Row 5 is a duplicate of row 1 (both are Priya, age 13, from Delhi, likes math)</li>
+
+       </ul>
+       <p>
+        <b style="color: rgb(28, 144, 126); font-size: 1.5rem;">Removing Duplicates</b>
+<br>To remove all duplicate rows from our DataFrame, we use the <b style="color: blueviolet;">drop_duplicates()</b> method.
+<br><b style="color: blueviolet;">drop_duplicates():</b> This method removes duplicate rows, keeping only the first occurrence of each unique row.
+<br><b style="color: rgb(23, 156, 23);"><i><U>Syntax:</U></i></b>
+<br>dataframe_variable = dataframe_variable.drop_duplicates()
+<br>Let's remove all duplicate rows. We'll use the <b style="color: blueviolet;">drop_duplicates()</b> method to remove duplicate rows from our DataFrame. By default, it keeps the first occurrence of each row and removes the rest.
+<br><img width="40%" src="./images/Image_22.png" alt="">
+<br>Excellent! We started with 8 rows and now have 6 unique rows. We removed:
+
+       </p>
+       <ul>
+        <li>Duplicate entry for Priya (row 5)</li>
+<li>Duplicate entry for Raj (row 2)</li>
+
+       </ul>
+       <h2 style="color: rgb(221, 56, 38); text-align: center;"><u>Analysing with Clean Data</u></h2>
+       <p>
+        Now that our data is completely clean, let's do some analysis and answer important questions about our students!
+<br><br><b>Analysis 1: Counting Students per Favorite Subject</b>
+<br>Let's find out which subject is most popular among students. To count how many students like each subject, we use the <b style="color: blueviolet;">value_counts()</b> method.
+<br><img width="45%" src="./images/Image_23.png" alt="">
+<br>Perfect! We can see that Math and Science are equally popular with 2 students each.
+<br><br><b>Analysis 2: Counting Students per City</b>
+<br>Now let's find out how many students are from each city. We'll use the same <b style="color: blueviolet;">value_counts()</b> method on the City column.
+<br><img width="45%" src="./images/Image_24.png" alt="">
+<br>Each city has exactly 1 student in our cleaned dataset.
+
+
+<br><br><b>Analysis 3: Calculating Average Age</b>
+<br>Let's find the average age of our students. To calculate the average, we use the <b style="color: blueviolet;">mean()</b> method. But first, we need to filter out the 0 values (which represent originally missing ages).
+<br><img width="50%" src="./images/Image_25.png" alt="">
+<br>The average age of students (who provided their age) is 13 years.
+<br><br><b>Analysis 4: Counting Students with Missing Age Data</b>
+<br>Finally, let's check how many students had missing age data in the original dataset. To count specific values, we use a boolean condition with the <b style="color: blueviolet;">sum()</b> method.
+<br><img width="60%" src="./images/Image_26.png" alt="">
+<br>Two students didn't provide their age in the original survey.
+<br>Clean data is the foundation of good analysis. Take your time to clean your data properly, and your analysis will always be accurate!
+
+       </p>
+
+       <h2 style="color: rgb(221, 56, 38); text-align: center;"><u>Saving Clean Data</u></h2>
+
+       <p>
+         After all the hard work of cleaning our data, it's important to save it so we can use it later without having to clean it again!
+<br>To save a DataFrame to a CSV file, we use the <b style="color: blueviolet;">to_csv()</b> method.
+<br><b style="color: blueviolet;">to_csv():</b> This method saves a DataFrame to a CSV file.
+<br><b style="color: rgb(23, 156, 23);"><i><U>Syntax:</U></i></b>
+<br>dataframe_variable.to_csv('filename.csv', index)
+
+       </p>
+       <ul>
+        <li><b>filename.csv:</b> The name you want to give to your CSV file (in quotes)</li>
+<li><b>index:</b> A boolean value, by default True. If False, it doesn't save the row numbers in the CSV file.</li>
+       </ul>
+       <p>
+        Let's save our cleaned data. We'll save our cleaned DataFrame to a new file called 'school_survey_clean.csv'. We'll set index=False so the row numbers aren't included in the saved file.
+<br><img width="50%" src="./images/Image_27.png" alt="">
+<br>Great! Now our cleaned data is saved. You can find the saved csv file by clicking ong the folder icon and load it anytime.
+<br><img width="40%" src="./images/Image_28.png" alt="">
+       </p>
+
+    </div>
+
+    <!-- Modals -->
+    <br><br>
+
+<script>
+        // Example error message that looks like HTML
+        const errorMessage = "<actual error message>";
+
+        // Correct way: use textContent to avoid HTML parsing
+        document.getElementById("errorBox").textContent = errorMessage;
+    </script>
+
+    <script src="https://code.jquery.com/jquery-3.5.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.1/dist/umd/popper.min.js"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+</body>
+
+</html>
